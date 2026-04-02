@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 
 export function TransactionForm({
   initial,
@@ -12,14 +12,6 @@ export function TransactionForm({
   const [category, setCategory] = useState(initial?.category ?? '')
   const [type, setType] = useState(initialType)
   const [date, setDate] = useState(initial?.date ?? new Date().toISOString().slice(0, 10))
-
-  useEffect(() => {
-    setTitle(initial?.title ?? '')
-    setAmount(Number(initial?.amount ?? 0))
-    setCategory(initial?.category ?? '')
-    setType(initial?.type ?? 'expense')
-    setDate(initial?.date ?? new Date().toISOString().slice(0, 10))
-  }, [initial])
 
   const isValid = useMemo(() => {
     return (
