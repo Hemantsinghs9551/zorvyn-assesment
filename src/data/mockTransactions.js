@@ -19,7 +19,6 @@ function toISODate(d) {
 }
 
 function safeId(i) {
-  // crypto.randomUUID is not guaranteed in all environments.
   const rnd = Math.random().toString(16).slice(2)
   return `tx_${i}_${rnd}`
 }
@@ -77,7 +76,7 @@ function pick(arr, r) {
 export function generateMockTransactions(count = 60) {
   const now = new Date()
   const start = new Date(now)
-  start.setDate(start.getDate() - 210) // ~7 months window
+  start.setDate(start.getDate() - 210) 
 
   const rand = mulberry32(42)
 
@@ -114,7 +113,6 @@ export function generateMockTransactions(count = 60) {
     })
   }
 
-  // Ensure a stable-ish visual order by date then title.
   txs.sort((a, b) => (a.date === b.date ? a.title.localeCompare(b.title) : a.date.localeCompare(b.date)))
 
   return txs
